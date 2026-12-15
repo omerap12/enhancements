@@ -1,0 +1,49 @@
+title: EvictionRequest Workload API Support
+kep-number: 6487
+authors:
+  - "@omerap12"
+owning-sig: sig-node
+participating-sigs:
+  - sig-scheduling
+status: provisional
+creation-date: 2026-12-15
+reviewers:
+  - "@atiratree"
+  - TBD(node)
+  - TBD(scheduling)
+approvers:
+  - "@atiratree"
+  - TBD(node)
+  - TBD(scheduling)
+
+see-also:
+  - "/keps/sig-node/4563-eviction-request-api"
+  - "/keps/sig-scheduling/4671-gang-scheduling"
+  - "/keps/sig-scheduling/5710-workload-aware-preemption"
+  - "/keps/sig-scheduling/6012-composite-podgroup-api"
+
+# The target maturity stage in the current dev cycle for this KEP.
+stage: alpha
+
+# The most recent milestone for which work toward delivery of this KEP has been
+# done. This can be the current (upcoming) milestone, if it is being actively
+# worked on.
+latest-milestone: "v1.39"
+
+# The milestone at which this feature was, or is targeted to be, at each stage.
+milestone:
+  alpha: "v1.39"
+
+# The following PRR answers are required at alpha release
+# List the feature gate name and the components for which it must be enabled
+feature-gates:
+  - name: EvictionRequestWorkloadSupport
+    components:
+      - kube-apiserver
+      - kube-controller-manager
+disable-supported: true
+
+# The following PRR answers are required at beta release
+metrics:
+  - evictionrequest_group_expansion_evictions_total
+  - evictionrequest_group_expansion_failures_total
